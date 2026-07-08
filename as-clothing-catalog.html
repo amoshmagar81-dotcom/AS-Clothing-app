@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AS Clothing — Collection SS26</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<!-- Installable app support -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#efede6">
+
+<!-- Android / Chrome -->
+<link rel="icon" href="icons/icon-192.png">
+
+<!-- iOS Safari "Add to Home Screen" -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AS Clothing">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efede6;
+    --card:#ffffff;
+    --ink:#16160f;
+    --steel:#6e6d63;
+    --steel-light:#a5a397;
+    --line:#d8d5c9;
+    --signal:#1d3fd6;
+    --signal-dim:#e6eafb;
+    --danger:#b3392a;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ink);color:var(--paper);}
+  a{color:inherit;}
+
+  .app{max-width:1320px;margin:0 auto;padding:0 28px 80px;}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:1px solid var(--ink);
+    padding-top:22px;
+  }
+  .site-inner{
+    max-width:1320px;margin:0 auto;padding:0 28px 16px;
+    display:flex;align-items:flex-end;justify-content:space-between;
+  }
+  .wordmark{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(28px,4vw,40px);
+    letter-spacing:-0.02em;
+    line-height:0.9;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    color:var(--steel);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .header-right{display:flex;align-items:center;gap:22px;}
+  .cart-btn{
+    display:flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    background:var(--ink);color:var(--paper);
+    border:none;padding:11px 16px;
+    cursor:pointer;
+    border-radius:var(--radius);
+    transition:background .15s ease;
+  }
+  .cart-btn:hover{background:var(--signal);}
+  .cart-count{
+    background:var(--signal);color:#fff;
+    border-radius:50%;
+    width:18px;height:18px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:600;
+  }
+  .cart-btn:hover .cart-count{background:var(--paper);color:var(--ink);}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{
+    max-width:1320px;margin:0 auto;padding:18px 28px 0;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:12px;
+  }
+  .count-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:.06em;color:var(--steel);
+    text-transform:uppercase;
+  }
+  .sort-wrap{display:flex;align-items:center;gap:10px;}
+  .sort-wrap label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.08em;color:var(--steel);text-transform:uppercase;
+  }
+  select#sortSelect{
+    appearance:none;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--ink);
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    padding:4px 22px 4px 2px;
+    cursor:pointer;
+    color:var(--ink);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2316160f'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 2px center;
+  }
+  .reset-btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    background:none;border:1px solid var(--line);
+    padding:7px 12px;cursor:pointer;color:var(--steel);
+    border-radius:var(--radius);
+    transition:all .15s ease;
+  }
+  .reset-btn:hover{border-color:var(--ink);color:var(--ink);}
+
+  /* ---------- Layout ---------- */
+  .layout{
+    display:grid;
+    grid-template-columns:220px 1fr;
+    gap:36px;
+    margin-top:22px;
+  }
+
+  /* ---------- Filters ---------- */
+  .filters{border-right:1px solid var(--line);padding-right:24px;}
+  .filter-group{margin-bottom:30px;}
+  .filter-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink);margin-bottom:12px;font-weight:600;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .chk-row{
+    display:flex;align-items:center;gap:9px;
+    font-size:13.5px;margin-bottom:9px;cursor:pointer;color:var(--ink);
+  }
+  .chk-row input{
+    appearance:none;width:14px;height:14px;
+    border:1px solid var(--steel-light);
+    border-radius:2px;position:relative;cursor:pointer;flex:0 0 auto;
+  }
+  .chk-row input:checked{background:var(--ink);border-color:var(--ink);}
+  .chk-row input:checked::after{
+    content:'';position:absolute;left:3px;top:0px;
+    width:4px;height:8px;border:solid var(--paper);
+    border-width:0 2px 2px 0;transform:rotate(40deg);
+  }
+  .chk-row .n{color:var(--steel-light);font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:auto;}
+
+  .size-grid{display:flex;flex-wrap:wrap;gap:6px;}
+  .size-chip{
+    border:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    width:32px;height:28px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;background:transparent;color:var(--ink);
+    border-radius:var(--radius);
+  }
+  .size-chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+  .color-grid{display:flex;flex-wrap:wrap;gap:10px;}
+  .color-dot{
+    width:20px;height:20px;border-radius:50%;
+    cursor:pointer;border:1px solid rgba(0,0,0,.15);
+    position:relative;
+  }
+  .color-dot.active::after{
+    content:'';position:absolute;inset:-4px;
+    border:1px solid var(--ink);border-radius:50%;
+  }
+
+  input[type="range"]{
+    width:100%;accent-color:var(--ink);
+  }
+  .range-val{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--steel);margin-top:6px;
+  }
+
+  .rating-opts label{
+    display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:8px;cursor:pointer;
+  }
+  .rating-opts input{accent-color:var(--ink);}
+
+  /* ---------- Product grid ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px 22px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    display:flex;flex-direction:column;
+    position:relative;
+  }
+  .img-wrap{
+    position:relative;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    background:var(--line);
+  }
+  .img-wrap img{
+    width:100%;height:100%;object-fit:cover;
+    display:block;
+    transition:transform .5s ease;
+  }
+  .card:hover .img-wrap img{transform:scale(1.045);}
+
+  .upload-overlay{
+    position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(22,22,15,0);
+    transition:background .15s ease;
+    z-index:4;
+    pointer-events:none;
+  }
+  .img-wrap:hover .upload-overlay{background:rgba(22,22,15,.28);}
+  .upload-btn{
+    opacity:0;
+    pointer-events:auto;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--paper);color:var(--ink);
+    border:none;padding:9px 14px;
+    cursor:pointer;border-radius:var(--radius);
+    transition:opacity .15s ease;
+  }
+  .img-wrap:hover .upload-btn{opacity:1;}
+  .upload-btn:hover{background:var(--signal);color:#fff;}
+  .file-input{display:none;}
+
+  .nav-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:28px;height:28px;border-radius:50%;
+    background:rgba(239,237,230,.9);
+    border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;color:var(--ink);
+    z-index:5;opacity:0;transition:opacity .15s ease;
+  }
+  .img-wrap:hover .nav-arrow{opacity:1;}
+  .nav-arrow.prev{left:8px;}
+  .nav-arrow.next{right:8px;}
+  .nav-arrow:hover{background:var(--ink);color:var(--paper);}
+
+  .img-count{
+    position:absolute;bottom:8px;right:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.04em;
+    background:rgba(22,22,15,.65);color:var(--paper);
+    padding:3px 7px;border-radius:20px;z-index:5;
+  }
+
+  .thumb-strip{
+    display:flex;gap:6px;padding:8px 10px 0;
+    overflow-x:auto;
+  }
+  .thumb-strip::-webkit-scrollbar{height:4px;}
+  .thumb-strip::-webkit-scrollbar-thumb{background:var(--line);}
+  .thumb{
+    position:relative;
+    width:38px;height:48px;flex:0 0 auto;
+    border:1.5px solid transparent;
+    cursor:pointer;overflow:hidden;
+    border-radius:var(--radius);
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .thumb.active{border-color:var(--signal);}
+  .thumb .thumb-remove{
+    position:absolute;top:1px;right:1px;
+    width:13px;height:13px;line-height:12px;text-align:center;
+    background:rgba(22,22,15,.75);color:var(--paper);
+    font-size:9px;border-radius:50%;cursor:pointer;
+    opacity:0;transition:opacity .15s ease;
+  }
+  .thumb:hover .thumb-remove{opacity:1;}
+  .thumb-add{
+    width:38px;height:48px;flex:0 0 auto;
+    border:1.5px dashed var(--steel-light);
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;color:var(--steel);cursor:pointer;
+    border-radius:var(--radius);background:transparent;
+  }
+  .thumb-add:hover{border-color:var(--ink);color:var(--ink);}
+
+  .editable{
+    cursor:pointer;
+    border-bottom:1px dashed transparent;
+  }
+  .editable:hover{border-bottom-color:var(--steel-light);}
+  .editable::after{
+    content:'✎';
+    font-size:10px;color:var(--steel-light);
+    margin-left:6px;opacity:0;
+  }
+  .editable:hover::after{opacity:1;}
+  .inline-edit-input{
+    font:inherit;
+    color:inherit;
+    background:var(--signal-dim);
+    border:1px solid var(--signal);
+    border-radius:2px;
+    padding:1px 4px;
+    width:100%;
+  }
+
+  .ribbon{
+    position:absolute;top:10px;left:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    background:var(--ink);color:var(--paper);
+    padding:4px 8px;z-index:3;
+  }
+  .ribbon.sale{background:var(--danger);}
+
+  .price-row{
+    display:flex;align-items:baseline;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:600;font-size:15px;
+    margin-top:2px;
+  }
+  .price-row .was{
+    text-decoration:line-through;
+    color:var(--steel-light);
+    font-size:12px;font-weight:400;
+  }
+  .price-row .editable::after{color:var(--steel-light);}
+  .price-row input.inline-edit-input{
+    width:72px;font-family:'JetBrains Mono',monospace;
+  }
+
+  .card-body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1;}
+  .name-row{display:flex;flex-direction:column;gap:2px;}
+  .p-name{
+    font-family:'Archivo Black',sans-serif;
+    font-size:15px;letter-spacing:-0.01em;
+    text-transform:uppercase;
+    line-height:1.15;
+  }
+  .p-cat{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--steel);
+  }
+
+  .rating-row{display:flex;align-items:center;gap:6px;}
+  .stars{font-size:12px;letter-spacing:1px;color:var(--ink);}
+  .stars .dim{color:var(--line);}
+  .rev-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--steel-light);}
+
+  .swatch-row{display:flex;gap:6px;align-items:center;}
+  .swatch{
+    width:16px;height:16px;border-radius:50%;
+    border:1px solid rgba(0,0,0,.15);
+  }
+
+  .size-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px;}
+  .pchip{
+    border:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    width:28px;height:26px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;background:transparent;color:var(--ink);
+    border-radius:var(--radius);
+  }
+  .pchip.selected{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .pchip.oos{color:var(--steel-light);border-color:var(--line);cursor:not-allowed;text-decoration:line-through;}
+
+  .add-btn{
+    margin-top:auto;
+    background:var(--ink);color:var(--paper);
+    border:none;padding:12px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:13px;
+    letter-spacing:.02em;text-transform:uppercase;
+    cursor:pointer;border-radius:var(--radius);
+    transition:background .15s ease;
+  }
+  .add-btn:hover:not(:disabled){background:var(--signal);}
+  .add-btn:disabled{background:var(--line);color:var(--steel-light);cursor:not-allowed;}
+
+  .hint{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;color:var(--danger);
+    min-height:14px;
+  }
+
+  .empty-state{
+    grid-column:1/-1;
+    padding:80px 20px;text-align:center;
+    color:var(--steel);
+  }
+  .empty-state .big{
+    font-family:'Archivo Black',sans-serif;
+    font-size:22px;color:var(--ink);text-transform:uppercase;margin-bottom:8px;
+  }
+
+  /* Toast */
+  #toast{
+    position:fixed;bottom:24px;left:50%;
+    transform:translate(-50%,20px);
+    background:var(--ink);color:var(--paper);
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    padding:14px 20px;
+    border-radius:var(--radius);
+    opacity:0;pointer-events:none;
+    transition:all .25s ease;
+    z-index:100;
+    display:flex;align-items:center;gap:10px;
+  }
+  #toast::before{content:'✓';color:var(--signal);font-weight:700;}
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr;}
+    .filters{border-right:none;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:10px;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .site-inner{flex-direction:column;align-items:flex-start;gap:14px;}
+  }
+
+  :focus-visible{outline:2px solid var(--signal);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="site-inner">
+    <div>
+      <div class="eyebrow">Collection SS26</div>
+      <div class="wordmark">AS CLOTHING</div>
+    </div>
+    <div class="header-right">
+      <button class="cart-btn" id="cartBtn" aria-label="View cart">
+        CART <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="app">
+  <div class="toolbar">
+    <div class="count-label" id="resultCount">24 pieces</div>
+    <div class="sort-wrap">
+      <label for="sortSelect">Sort</label>
+      <select id="sortSelect">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Rating</option>
+        <option value="new">Newest</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- FILTERS -->
+    <aside class="filters">
+
+      <div class="filter-group">
+        <div class="filter-title">Category</div>
+        <div id="categoryFilters"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Size</div>
+        <div class="size-grid" id="sizeFilters"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Color</div>
+        <div class="color-grid" id="colorFilters"></div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Price</div>
+        <input type="range" id="priceRange" min="20" max="260" value="260" step="5">
+        <div class="range-val" id="priceRangeVal">Up to $260</div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Rating</div>
+        <div class="rating-opts" id="ratingFilters">
+          <label><input type="radio" name="rating" value="0" checked> Any</label>
+          <label><input type="radio" name="rating" value="4"> 4★ & up</label>
+          <label><input type="radio" name="rating" value="4.5"> 4.5★ & up</label>
+        </div>
+      </div>
+
+      <button class="reset-btn" id="resetBtn">Reset filters</button>
+    </aside>
+
+    <!-- GRID -->
+    <main>
+      <div class="grid" id="productGrid"></div>
+    </main>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ---------------- Data ---------------- */
+const PRODUCTS = [
+  {id:1, name:"Ribbed Tank", cat:"T-Shirts", price:38, was:null, rating:4.6, reviews:112, sizes:["XS","S","M","L","XL"], oos:["XL"], colors:["#16160f","#efede6","#6e6d63"], img:"tank1", tags:["new"], added:20},
+  {id:2, name:"Oversized Tee", cat:"T-Shirts", price:42, was:null, rating:4.3, reviews:88, sizes:["XS","S","M","L","XL"], oos:[], colors:["#16160f","#efede6"], img:"tee2", tags:[], added:5},
+  {id:3, name:"Boxy Crop Tee", cat:"T-Shirts", price:34, was:48, rating:4.1, reviews:64, sizes:["XS","S","M","L"], oos:["S"], colors:["#b3392a","#16160f"], img:"tee3", tags:["sale"], added:2},
+  {id:4, name:"Studio Bomber", cat:"Outerwear", price:168, was:null, rating:4.8, reviews:203, sizes:["S","M","L","XL"], oos:[], colors:["#16160f","#3a4a3f"], img:"jacket1", tags:["new"], added:22},
+  {id:5, name:"Waxed Field Jacket", cat:"Outerwear", price:224, was:null, rating:4.7, reviews:149, sizes:["S","M","L","XL"], oos:["S"], colors:["#3a4a3f","#6e6d63"], img:"jacket2", tags:[], added:10},
+  {id:6, name:"Cropped Denim Jacket", cat:"Outerwear", price:139, was:169, rating:4.2, reviews:57, sizes:["XS","S","M","L"], oos:[], colors:["#3b5a8a","#16160f"], img:"jacket3", tags:["sale"], added:1},
+  {id:7, name:"Straight Leg Denim", cat:"Denim", price:98, was:null, rating:4.4, reviews:176, sizes:["XS","S","M","L","XL"], oos:[], colors:["#3b5a8a","#16160f"], img:"denim1", tags:[], added:14},
+  {id:8, name:"Wide Leg Denim", cat:"Denim", price:104, was:null, rating:4.5, reviews:91, sizes:["XS","S","M","L"], oos:["XS"], colors:["#3b5a8a"], img:"denim2", tags:["new"], added:19},
+  {id:9, name:"Raw Selvedge Denim", cat:"Denim", price:148, was:null, rating:4.9, reviews:47, sizes:["S","M","L","XL"], oos:[], colors:["#16160f"], img:"denim3", tags:[], added:3},
+  {id:10, name:"Cable Knit Sweater", cat:"Knitwear", price:118, was:null, rating:4.6, reviews:132, sizes:["XS","S","M","L","XL"], oos:["XL"], colors:["#efede6","#6e6d63"], img:"knit1", tags:[], added:8},
+  {id:11, name:"Merino Half-Zip", cat:"Knitwear", price:132, was:158, rating:4.3, reviews:69, sizes:["S","M","L"], oos:[], colors:["#3a4a3f","#16160f"], img:"knit2", tags:["sale"], added:4},
+  {id:12, name:"Cropped Cardigan", cat:"Knitwear", price:96, was:null, rating:4.0, reviews:38, sizes:["XS","S","M","L"], oos:["L"], colors:["#b3392a","#efede6"], img:"knit3", tags:["new"], added:23},
+  {id:13, name:"Canvas Tote", cat:"Accessories", price:44, was:null, rating:4.5, reviews:210, sizes:["OS"], oos:[], colors:["#16160f","#efede6"], img:"acc1", tags:[], added:6},
+  {id:14, name:"Wool Beanie", cat:"Accessories", price:32, was:null, rating:4.7, reviews:95, sizes:["OS"], oos:[], colors:["#6e6d63","#16160f","#b3392a"], img:"acc2", tags:[], added:12},
+  {id:15, name:"Leather Belt", cat:"Accessories", price:58, was:72, rating:4.2, reviews:41, sizes:["S","M","L"], oos:[], colors:["#16160f"], img:"acc3", tags:["sale"], added:0},
+  {id:16, name:"Relaxed Fit Tee", cat:"T-Shirts", price:36, was:null, rating:3.9, reviews:29, sizes:["XS","S","M","L","XL"], oos:[], colors:["#3b5a8a","#efede6"], img:"tee4", tags:[], added:7},
+  {id:17, name:"Shearling Coat", cat:"Outerwear", price:248, was:null, rating:4.9, reviews:33, sizes:["M","L","XL"], oos:["XL"], colors:["#efede6"], img:"jacket4", tags:["new"], added:24},
+  {id:18, name:"Tapered Chino Denim", cat:"Denim", price:88, was:null, rating:4.0, reviews:52, sizes:["XS","S","M","L","XL"], oos:[], colors:["#6e6d63","#3a4a3f"], img:"denim4", tags:[], added:9},
+  {id:19, name:"Fisherman Sweater", cat:"Knitwear", price:126, was:null, rating:4.4, reviews:76, sizes:["S","M","L","XL"], oos:[], colors:["#efede6","#6e6d63"], img:"knit4", tags:[], added:11},
+  {id:20, name:"Mini Crossbody", cat:"Accessories", price:64, was:null, rating:4.1, reviews:18, sizes:["OS"], oos:[], colors:["#b3392a","#16160f"], img:"acc4", tags:["new"], added:21},
+  {id:21, name:"Heavyweight Hoodie", cat:"T-Shirts", price:74, was:null, rating:4.6, reviews:158, sizes:["XS","S","M","L","XL"], oos:[], colors:["#16160f","#3a4a3f","#6e6d63"], img:"hoodie1", tags:[], added:13},
+  {id:22, name:"Vintage Wash Tee", cat:"T-Shirts", price:40, was:52, rating:4.2, reviews:44, sizes:["S","M","L","XL"], oos:["S"], colors:["#6e6d63"], img:"tee5", tags:["sale"], added:15},
+  {id:23, name:"Utility Vest", cat:"Outerwear", price:112, was:null, rating:4.0, reviews:22, sizes:["S","M","L"], oos:[], colors:["#3a4a3f"], img:"vest1", tags:[], added:16},
+  {id:24, name:"Slim Selvedge Denim", cat:"Denim", price:154, was:null, rating:4.3, reviews:39, sizes:["S","M","L"], oos:["M"], colors:["#16160f"], img:"denim5", tags:[], added:17},
+];
+
+const COLOR_NAMES = {
+  "#16160f":"Black", "#efede6":"Bone", "#6e6d63":"Grey",
+  "#3b5a8a":"Indigo", "#3a4a3f":"Olive", "#b3392a":"Rust"
+};
+
+const state = {
+  categories: new Set(),
+  sizes: new Set(),
+  colors: new Set(),
+  maxPrice: 260,
+  minRating: 0,
+  sort: "featured",
+  selectedSize: {}, // productId -> size
+  cartCount: 0,
+  customImages: {}, // productId -> array of uploaded photo data URLs (up to MAX_PHOTOS)
+  activeImg: {} // productId -> index of currently shown photo
+};
+const MAX_PHOTOS = 10;
+
+/* ---------------- Render filter controls ---------------- */
+function uniqueCats(){ return [...new Set(PRODUCTS.map(p=>p.cat))]; }
+function uniqueSizesAll(){ return ["XS","S","M","L","XL","OS"]; }
+function uniqueColorsAll(){ return [...new Set(PRODUCTS.flatMap(p=>p.colors))]; }
+
+function buildCategoryFilters(){
+  const wrap = document.getElementById('categoryFilters');
+  wrap.innerHTML = '';
+  uniqueCats().forEach(cat=>{
+    const count = PRODUCTS.filter(p=>p.cat===cat).length;
+    const row = document.createElement('label');
+    row.className='chk-row';
+    row.innerHTML = `<input type="checkbox" data-cat="${cat}"> ${cat} <span class="n">${count}</span>`;
+    row.querySelector('input').addEventListener('change', e=>{
+      e.target.checked ? state.categories.add(cat) : state.categories.delete(cat);
+      render();
+    });
+    wrap.appendChild(row);
+  });
+}
+
+function buildSizeFilters(){
+  const wrap = document.getElementById('sizeFilters');
+  wrap.innerHTML = '';
+  uniqueSizesAll().forEach(sz=>{
+    const chip = document.createElement('div');
+    chip.className='size-chip';
+    chip.textContent = sz;
+    chip.addEventListener('click', ()=>{
+      if(state.sizes.has(sz)){ state.sizes.delete(sz); chip.classList.remove('active'); }
+      else { state.sizes.add(sz); chip.classList.add('active'); }
+      render();
+    });
+    wrap.appendChild(chip);
+  });
+}
+
+function buildColorFilters(){
+  const wrap = document.getElementById('colorFilters');
+  wrap.innerHTML = '';
+  uniqueColorsAll().forEach(c=>{
+    const dot = document.createElement('div');
+    dot.className='color-dot';
+    dot.style.background = c;
+    dot.title = COLOR_NAMES[c] || c;
+    dot.addEventListener('click', ()=>{
+      if(state.colors.has(c)){ state.colors.delete(c); dot.classList.remove('active'); }
+      else { state.colors.add(c); dot.classList.add('active'); }
+      render();
+    });
+    wrap.appendChild(dot);
+  });
+}
+
+document.getElementById('priceRange').addEventListener('input', e=>{
+  state.maxPrice = Number(e.target.value);
+  document.getElementById('priceRangeVal').textContent = `Up to $${state.maxPrice}`;
+  render();
+});
+
+document.querySelectorAll('input[name="rating"]').forEach(r=>{
+  r.addEventListener('change', e=>{
+    state.minRating = Number(e.target.value);
+    render();
+  });
+});
+
+document.getElementById('sortSelect').addEventListener('change', e=>{
+  state.sort = e.target.value;
+  render();
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  state.categories.clear(); state.sizes.clear(); state.colors.clear();
+  state.maxPrice = 260; state.minRating = 0; state.sort = 'featured';
+  document.getElementById('priceRange').value = 260;
+  document.getElementById('priceRangeVal').textContent = 'Up to $260';
+  document.getElementById('sortSelect').value = 'featured';
+  document.querySelectorAll('input[name="rating"]').forEach(r=> r.checked = (r.value==="0"));
+  document.querySelectorAll('#categoryFilters input').forEach(i=>i.checked=false);
+  document.querySelectorAll('.size-chip').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.color-dot').forEach(c=>c.classList.remove('active'));
+  render();
+});
+
+/* ---------------- Star rendering ---------------- */
+function starString(rating){
+  const full = Math.floor(rating);
+  const half = rating - full >= 0.5;
+  let s = '';
+  for(let i=0;i<5;i++){
+    if(i<full) s += '★';
+    else if(i===full && half) s += '★';
+    else s += '<span class="dim">★</span>';
+  }
+  return s;
+}
+
+/* ---------------- Product card ---------------- */
+function placeholderUrl(p){ return `https://picsum.photos/seed/${p.img}/500/650`; }
+
+function getGallery(p){
+  return (state.customImages[p.id] && state.customImages[p.id].length)
+    ? state.customImages[p.id]
+    : [placeholderUrl(p)];
+}
+
+function buildCard(p){
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const ribbon = p.tags.includes('sale') ? '<div class="ribbon sale">Sale</div>' :
+                 p.tags.includes('new') ? '<div class="ribbon">New</div>' : '';
+
+  const gallery = getGallery(p);
+  if(state.activeImg[p.id] == null || state.activeImg[p.id] >= gallery.length){
+    state.activeImg[p.id] = 0;
+  }
+  const activeIdx = state.activeImg[p.id];
+  const hasMultiple = gallery.length > 1;
+
+  const priceHtml = p.was
+    ? `<span class="editable was" data-field="was" data-id="${p.id}">$${p.was}</span><span class="editable" data-field="price" data-id="${p.id}">$${p.price}</span>`
+    : `<span class="editable" data-field="price" data-id="${p.id}">$${p.price}</span>`;
+
+  const swatches = p.colors.map(c=>`<div class="swatch" style="background:${c}" title="${COLOR_NAMES[c]||''}"></div>`).join('');
+
+  const sizeChips = p.sizes.map(sz=>{
+    const isOos = p.oos.includes(sz);
+    const isSel = state.selectedSize[p.id] === sz;
+    return `<div class="pchip ${isOos?'oos':''} ${isSel?'selected':''}" data-size="${sz}" data-oos="${isOos}">${sz}</div>`;
+  }).join('');
+
+  const thumbStripHtml = hasMultiple ? `
+    <div class="thumb-strip" data-thumb-strip>
+      ${gallery.map((src,i)=>`
+        <div class="thumb ${i===activeIdx?'active':''}" data-thumb data-idx="${i}">
+          <img src="${src}" alt="Photo ${i+1}">
+          <div class="thumb-remove" data-thumb-remove data-idx="${i}">×</div>
+        </div>
+      `).join('')}
+      ${gallery.length < MAX_PHOTOS ? `<div class="thumb-add" data-thumb-add title="Add photo">+</div>` : ''}
+    </div>
+  ` : '';
+
+  card.innerHTML = `
+    <div class="img-wrap">
+      ${ribbon}
+      <img src="${gallery[activeIdx]}" alt="${p.name}" loading="lazy" data-photo>
+      ${hasMultiple ? `
+        <button class="nav-arrow prev" type="button" data-nav="-1">‹</button>
+        <button class="nav-arrow next" type="button" data-nav="1">›</button>
+        <div class="img-count">${activeIdx+1}/${gallery.length}</div>
+      ` : ''}
+      <div class="upload-overlay">
+        <button class="upload-btn" type="button" data-upload-btn>${hasMultiple ? 'Add Photos' : 'Upload Photos'}</button>
+      </div>
+      <input type="file" accept="image/*" multiple class="file-input" data-file-input>
+    </div>
+    ${thumbStripHtml}
+    <div class="card-body">
+      <div class="name-row">
+        <div class="p-name editable" data-field="name" data-id="${p.id}">${p.name}</div>
+        <div class="p-cat">${p.cat}</div>
+        <div class="price-row">${priceHtml}</div>
+      </div>
+      <div class="rating-row">
+        <span class="stars">${starString(p.rating)}</span>
+        <span class="rev-count">${p.rating.toFixed(1)} · ${p.reviews}</span>
+      </div>
+      <div class="swatch-row">${swatches}</div>
+      <div class="size-row">${sizeChips}</div>
+      <div class="hint" data-hint></div>
+      <button class="add-btn" data-add>Add to Cart</button>
+    </div>
+  `;
+
+  /* ---- photo upload (multiple) ---- */
+  const fileInput = card.querySelector('[data-file-input]');
+  const triggerUpload = ()=> fileInput.click();
+  card.querySelector('[data-upload-btn]').addEventListener('click', triggerUpload);
+  const thumbAdd = card.querySelector('[data-thumb-add]');
+  if(thumbAdd) thumbAdd.addEventListener('click', triggerUpload);
+
+  fileInput.addEventListener('change', (e)=>{
+    const files = Array.from(e.target.files || []);
+    if(!files.length) return;
+    if(!state.customImages[p.id]) state.customImages[p.id] = [];
+    const currentGallery = state.customImages[p.id];
+    // if only the placeholder was showing, start fresh with uploaded photos
+    const room = MAX_PHOTOS - currentGallery.length;
+    if(room <= 0){
+      showToast(`Maximum ${MAX_PHOTOS} photos per product`);
+      return;
+    }
+    const toRead = files.slice(0, room);
+    if(files.length > room){
+      showToast(`Only added ${room} — maximum ${MAX_PHOTOS} photos per product`);
+    }
+    let loaded = 0;
+    toRead.forEach(file=>{
+      if(!file.type.startsWith('image/')) { loaded++; return; }
+      const reader = new FileReader();
+      reader.onload = (ev)=>{
+        currentGallery.push(ev.target.result);
+        loaded++;
+        if(loaded === toRead.length){
+          state.activeImg[p.id] = currentGallery.length - 1;
+          render();
+          showToast(`${toRead.length} photo${toRead.length>1?'s':''} added to ${p.name}`);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  /* ---- gallery navigation ---- */
+  card.querySelectorAll('[data-nav]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const dir = Number(btn.dataset.nav);
+      const len = gallery.length;
+      state.activeImg[p.id] = (activeIdx + dir + len) % len;
+      render();
+    });
+  });
+  card.querySelectorAll('[data-thumb]').forEach(t=>{
+    t.addEventListener('click', (ev)=>{
+      if(ev.target.closest('[data-thumb-remove]')) return;
+      state.activeImg[p.id] = Number(t.dataset.idx);
+      render();
+    });
+  });
+  card.querySelectorAll('[data-thumb-remove]').forEach(x=>{
+    x.addEventListener('click', (ev)=>{
+      ev.stopPropagation();
+      const idx = Number(x.dataset.idx);
+      if(state.customImages[p.id]){
+        state.customImages[p.id].splice(idx,1);
+        if(!state.customImages[p.id].length) delete state.customImages[p.id];
+        state.activeImg[p.id] = 0;
+      }
+      render();
+    });
+  });
+
+  /* ---- inline editing: name + price ---- */
+  card.querySelectorAll('.editable').forEach(el=>{
+    el.addEventListener('click', (ev)=>{
+      ev.stopPropagation();
+      if(el.querySelector('input')) return;
+      const field = el.dataset.field;
+      const currentVal = field === 'price' ? p.price : field === 'was' ? p.was : p.name;
+      const input = document.createElement('input');
+      input.className = 'inline-edit-input';
+      input.type = (field === 'price' || field === 'was') ? 'number' : 'text';
+      if(field === 'price' || field === 'was'){ input.step = '0.01'; input.min = '0'; }
+      input.value = currentVal == null ? '' : currentVal;
+      if(field === 'was') input.placeholder = 'clear to remove';
+      el.textContent = '';
+      el.appendChild(input);
+      input.focus();
+      input.select();
+
+      const commit = ()=>{
+        const raw = input.value.trim();
+        if(field === 'price'){
+          const num = parseFloat(raw);
+          if(!isNaN(num) && num >= 0) p.price = Math.round(num * 100) / 100;
+        } else if(field === 'was'){
+          if(raw === ''){
+            p.was = null;
+            p.tags = p.tags.filter(t=>t!=='sale');
+          } else {
+            const num = parseFloat(raw);
+            if(!isNaN(num) && num >= 0){
+              p.was = Math.round(num * 100) / 100;
+              if(!p.tags.includes('sale')) p.tags.push('sale');
+            }
+          }
+        } else {
+          if(raw) p.name = raw;
+        }
+        render();
+      };
+      input.addEventListener('blur', commit);
+      input.addEventListener('keydown', e=>{
+        if(e.key === 'Enter') input.blur();
+        if(e.key === 'Escape'){ input.removeEventListener('blur', commit); render(); }
+      });
+    });
+  });
+
+  /* ---- size selection ---- */
+  card.querySelectorAll('.pchip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      if(chip.dataset.oos === 'true') return;
+      card.querySelectorAll('.pchip').forEach(c=>c.classList.remove('selected'));
+      chip.classList.add('selected');
+      state.selectedSize[p.id] = chip.dataset.size;
+      card.querySelector('[data-hint]').textContent = '';
+    });
+  });
+
+  card.querySelector('[data-add]').addEventListener('click', ()=>{
+    const sel = state.selectedSize[p.id];
+    if(!sel){
+      card.querySelector('[data-hint]').textContent = 'Select a size';
+      return;
+    }
+    state.cartCount++;
+    document.getElementById('cartCount').textContent = state.cartCount;
+    showToast(`Added ${p.name} · Size ${sel}`);
+  });
+
+  return card;
+}
+
+/* ---------------- Toast ---------------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+/* ---------------- Filtering / sorting / render ---------------- */
+function getFiltered(){
+  return PRODUCTS.filter(p=>{
+    if(state.categories.size && !state.categories.has(p.cat)) return false;
+    if(state.sizes.size && !p.sizes.some(s=>state.sizes.has(s))) return false;
+    if(state.colors.size && !p.colors.some(c=>state.colors.has(c))) return false;
+    if(p.price > state.maxPrice) return false;
+    if(p.rating < state.minRating) return false;
+    return true;
+  });
+}
+
+function getSorted(list){
+  const arr = [...list];
+  switch(state.sort){
+    case 'price-asc': arr.sort((a,b)=>a.price-b.price); break;
+    case 'price-desc': arr.sort((a,b)=>b.price-a.price); break;
+    case 'rating': arr.sort((a,b)=>b.rating-a.rating); break;
+    case 'new': arr.sort((a,b)=>b.added-a.added); break;
+    default: break; // featured = original order
+  }
+  return arr;
+}
+
+function render(){
+  const filtered = getSorted(getFiltered());
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  document.getElementById('resultCount').textContent =
+    `${filtered.length} piece${filtered.length!==1?'s':''}`;
+
+  if(filtered.length === 0){
+    grid.innerHTML = `<div class="empty-state">
+      <div class="big">No pieces match</div>
+      <div>Try widening your filters or resetting them.</div>
+    </div>`;
+    return;
+  }
+  filtered.forEach(p=> grid.appendChild(buildCard(p)));
+}
+
+/* ---------------- Init ---------------- */
+buildCategoryFilters();
+buildSizeFilters();
+buildColorFilters();
+render();
+</script>
+</body>
+</html>
